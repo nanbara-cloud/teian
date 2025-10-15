@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEO対策提案資料</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            line-height: 1.8;
+            color: #2d2d2d;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+        }
+        
+        /* ヒーローセクション */
+        .hero {
+            background: linear-gradient(135deg, #4a4a4a 0%, #6b6b6b 100%);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            opacity: 0.95;
+        }
+        
+        .hero .target {
+            font-size: 1.1em;
+            opacity: 0.85;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            display: inline-block;
+        }
+        
+        /* セクション共通 */
+        section {
+            padding: 60px 40px;
+        }
+        
+        section h2 {
+            font-size: 2em;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #3d3d3d;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #6b6b6b;
+        }
+        
+        /* 課題セクション */
+        .challenge {
+            background: #e8e8e8;
+        }
+        
+        .current-performance {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .current-performance h3 {
+            color: #3d3d3d;
+            margin-bottom: 25px;
+            font-size: 1.3em;
+            text-align: center;
+        }
+        
+        .performance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .performance-item {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .perf-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        
+        .perf-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #3d3d3d;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+        
+        .perf-number span {
+            font-size: 0.4em;
+            color: #888;
+        }
+        
+        .perf-status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .perf-status.good {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .perf-status.moderate {
+            background: #fff3e0;
+            color: #e65100;
+        }
+        
+        .performance-note {
+            text-align: center;
+            color: #888;
+            font-size: 0.85em;
+            margin-top: 15px;
+        }
+        
+        .challenge-box {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .challenge-box h3 {
+            color: #5a5a5a;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+        }
+        
+        .challenge-box h3::before {
+            content: '⚠';
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        
+        .challenge-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .challenge-box li {
+            padding: 10px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .challenge-box li::before {
+            content: '▸';
+            position: absolute;
+            left: 5px;
+            color: #6b6b6b;
+        }
+        
+        /* 競合分析セクション */
+        .competitive {
+            background: white;
+        }
+        
+        .competitive-analysis {
+            margin-top: 50px;
+        }
+        
+        .competitive h3 {
+            color: #3d3d3d;
+            font-size: 1.5em;
+            margin: 40px 0 25px 0;
+            text-align: center;
+        }
+        
+        .competitive-overview h3 {
+            margin-top: 0;
+        }
+        
+        .competitive-overview {
+            background: #f5f5f5;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+        
+        .competitor-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .stat-item {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 3em;
+            font-weight: 700;
+            color: #6b6b6b;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 1.2em;
+            color: #6b6b6b;
+            margin-bottom: 10px;
+        }
+        
+        .stat-item p {
+            color: #666;
+            font-size: 0.95em;
+            margin-top: 10px;
+        }
+        
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .analysis-card {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #6b6b6b;
+        }
+        
+        .analysis-card h4 {
+            color: #3d3d3d;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .analysis-card p {
+            color: #666;
+            margin: 5px 0;
+        }
+        
+        .analysis-card .target {
+            color: #6b6b6b;
+            font-weight: 600;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .differentiation {
+            margin-top: 50px;
+        }
+        
+        .diff-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .diff-box {
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .diff-box.unique {
+            background: linear-gradient(135deg, #5a5a5a 0%, #6b6b6b 100%);
+            color: white;
+        }
+        
+        .diff-box.strategy {
+            background: #f5f5f5;
+            border: 2px solid #6b6b6b;
+        }
+        
+        .diff-box h4 {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+        }
+        
+        .diff-box.unique h4 {
+            color: white;
+        }
+        
+        .diff-box.strategy h4 {
+            color: #3d3d3d;
+        }
+        
+        .diff-box ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .diff-box li {
+            padding: 12px 0;
+            padding-left: 25px;
+            position: relative;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .diff-box.strategy li {
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .diff-box li:last-child {
+            border-bottom: none;
+        }
+        
+        .diff-box li strong {
+            font-weight: 700;
+        }
+        
+        .diff-box.unique li strong {
+            color: white;
+        }
+        
+        .diff-box.strategy li strong {
+            color: #3d3d3d;
+        }
+        
+        .diff-box.unique li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .diff-box.strategy li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #6b6b6b;
+            font-weight: bold;
+        }
+        
+        .competitive-target {
+            margin-top: 50px;
+        }
+        
+        .target-table {
+            width: 100%;
+            margin-top: 30px;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .target-table thead {
+            background: #6b6b6b;
+            color: white;
+        }
+        
+        .target-table th {
+            padding: 18px 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .target-table td {
+            padding: 18px 15px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        
+        .target-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .target-table tbody tr:hover {
+            background: #f9f9f9;
+        }
+        
+        .target-table strong {
+            color: #6b6b6b;
+            font-weight: 700;
+        }
+        
+        /* 解決策セクション */
+        .solution-overview {
+            background: #f9f9f9;
+        }
+        
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .solution-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            border: 2px solid #d5d5d5;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .solution-card:hover {
+            transform: translateY(-5px);
+            border-color: #6b6b6b;
+        }
+        
+        .solution-card h3 {
+            color: #4a4a4a;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .solution-card p {
+            color: #666;
+            font-size: 0.95em;
+        }
+        
+        /* 役割分担セクション - 最重要 */
+        .roles {
+            background: white;
+        }
+        
+        .role-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .role-box {
+            border: 3px solid #6b6b6b;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .role-header {
+            padding: 25px;
+            font-weight: 700;
+            font-size: 1.4em;
+            text-align: center;
+        }
+        
+        .our-side {
+            background: #5a5a5a;
+            color: white;
+        }
+        
+        .client-side {
+            background: #8a8a8a;
+            color: white;
+        }
+        
+        .role-content {
+            padding: 30px;
+            background: #fafafa;
+        }
+        
+        .role-content h4 {
+            color: #3d3d3d;
+            margin: 25px 0 15px 0;
+            font-size: 1.15em;
+            padding-left: 15px;
+            border-left: 4px solid #6b6b6b;
+        }
+        
+        .role-content ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .role-content li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        
+        .role-content li:last-child {
+            border-bottom: none;
+        }
+        
+        .role-content li::before {
+            content: '✓';
+            position: absolute;
+            left: 5px;
+            color: #6b6b6b;
+            font-weight: bold;
+        }
+        
+        /* スケジュール */
+        .timeline {
+            background: #e8e8e8;
+        }
+        
+        .timeline-note {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 8px;
+            border-left: 5px solid #6b6b6b;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-note p {
+            color: #3d3d3d;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 30px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-period {
+            background: #6b6b6b;
+            color: white;
+            padding: 25px 30px;
+            font-weight: 700;
+            font-size: 1.2em;
+            min-width: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .timeline-content {
+            padding: 25px 30px;
+            flex: 1;
+        }
+        
+        .timeline-content h4 {
+            color: #3d3d3d;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .timeline-content ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .timeline-content li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+            color: #555;
+        }
+        
+        .timeline-content li::before {
+            content: '•';
+            position: absolute;
+            left: 5px;
+            color: #6b6b6b;
+        }
+        
+        /* 期待効果 */
+        .benefits {
+            background: #f9f9f9;
+        }
+        
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .benefit-item {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 5px solid #6b6b6b;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        .benefit-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #6b6b6b;
+            margin-bottom: 10px;
+        }
+        
+        .benefit-item h4 {
+            color: #3d3d3d;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .benefit-item p {
+            color: #666;
+            font-size: 0.95em;
+        }
+        
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, #4a4a4a 0%, #6b6b6b 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .cta h2::after {
+            background: white;
+        }
+        
+        .cta p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        
+        .cta-box {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        
+        .cta-box p {
+            font-size: 1em;
+            margin: 10px 0;
+        }
+        
+        /* レスポンシブ */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 50px 20px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8em;
+            }
+            
+            section {
+                padding: 40px 20px;
+            }
+            
+            .performance-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .perf-number {
+                font-size: 2em;
+            }
+            
+            .role-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+            }
+            
+            .timeline-period {
+                min-width: auto;
+            }
+            
+            .diff-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .target-table {
+                font-size: 0.85em;
+            }
+            
+            .target-table th,
+            .target-table td {
+                padding: 12px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ヒーロー -->
+        <div class="hero">
+            <h1>「梅田 ホテル」上位表示<br>実現プラン</h1>
+            <p class="subtitle">ビッグキーワード攻略のための総合MEO対策</p>
+            <div class="target">
+                ホテルリトルチャペルクリスマス梅田 様
+            </div>
+        </div>
+
+        <!-- 現状の課題 -->
+        <section class="challenge">
+            <h2>現状の分析</h2>
+            
+            <div class="current-performance">
+                <h3>現在のパフォーマンス（直近1ヶ月平均）</h3>
+                <div class="performance-grid">
+                    <div class="performance-item">
+                        <div class="perf-label">モバイルマップ表示</div>
+                        <div class="perf-number">約700回<span>/日</span></div>
+                        <div class="perf-status good">✓ 良好</div>
+                    </div>
+                    <div class="performance-item">
+                        <div class="perf-label">経路案内</div>
+                        <div class="perf-number">約27回<span>/日</span></div>
+                        <div class="perf-status good">✓ 良好</div>
+                    </div>
+                    <div class="performance-item">
+                        <div class="perf-label">ウェブサイト訪問</div>
+                        <div class="perf-number">約14回<span>/日</span></div>
+                        <div class="perf-status moderate">△ 改善可</div>
+                    </div>
+                    <div class="performance-item">
+                        <div class="perf-label">電話問い合わせ</div>
+                        <div class="perf-number">約4回<span>/日</span></div>
+                        <div class="perf-status moderate">△ 改善可</div>
+                    </div>
+                </div>
+                <p class="performance-note">※Googleビジネスプロフィールのインサイトデータより</p>
+            </div>
+            
+            <div class="challenge-box">
+                <h3>「梅田 ホテル」で更なる上位表示が必要な理由</h3>
+                <ul>
+                    <li><strong>ビッグキーワードの超高難易度：</strong>梅田エリアは大阪最大の繁華街で、数百件のホテルが競合</li>
+                    <li><strong>検索意図とのミスマッチ：</strong>検索ユーザーの大半がビジネスホテル・観光ホテルを想定</li>
+                    <li><strong>競合との差別化不足：</strong>施設独自の強みをより戦略的にアピールする必要性</li>
+                    <li><strong>表示回数は多いが、より上位を狙える余地：</strong>「梅田 ホテル」での順位向上で表示回数をさらに増加</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 競合分析 -->
+        <section class="competitive">
+            <h2>競合分析と差別化戦略</h2>
+            
+            <div class="competitive-overview">
+                <h3>梅田エリアの競合状況</h3>
+                <div class="competitor-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">300+</div>
+                        <div class="stat-label">件</div>
+                        <p>梅田エリアの<br>ホテル総数</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">150+</div>
+                        <div class="stat-label">件</div>
+                        <p>口コミ100件以上の<br>上位競合</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4.2+</div>
+                        <div class="stat-label">点</div>
+                        <p>上位ホテルの<br>平均評価</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="competitive-analysis">
+                <h3>上位表示ホテルの特徴（弊社調査）</h3>
+                <div class="analysis-grid">
+                    <div class="analysis-card">
+                        <h4>📊 口コミ数</h4>
+                        <p><strong>平均150〜300件</strong></p>
+                        <p class="target">→ 目標：200件以上</p>
+                    </div>
+                    <div class="analysis-card">
+                        <h4>⭐ 評価スコア</h4>
+                        <p><strong>4.0〜4.5点</strong></p>
+                        <p class="target">→ 目標：4.5点以上</p>
+                    </div>
+                    <div class="analysis-card">
+                        <h4>📸 投稿写真数</h4>
+                        <p><strong>30〜80枚</strong></p>
+                        <p class="target">→ 目標：100枚以上</p>
+                    </div>
+                    <div class="analysis-card">
+                        <h4>📝 更新頻度</h4>
+                        <p><strong>週1〜2回</strong></p>
+                        <p class="target">→ 目標：週2〜3回</p>
+                    </div>
+                    <div class="analysis-card">
+                        <h4>💬 返信率</h4>
+                        <p><strong>60〜80%</strong></p>
+                        <p class="target">→ 目標：100%</p>
+                    </div>
+                    <div class="analysis-card">
+                        <h4>🔗 外部掲載</h4>
+                        <p><strong>10〜20サイト</strong></p>
+                        <p class="target">→ 目標：30サイト以上</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="differentiation">
+                <h3>リトルチャペルクリスマス梅田の差別化ポイント</h3>
+                <div class="diff-container">
+                    <div class="diff-box unique">
+                        <h4>🎄 独自の強み</h4>
+                        <ul>
+                            <li><strong>クリスマステーマホテル</strong>という唯一無二のコンセプト</li>
+                            <li><strong>全室浴室TV・ジェットバス完備</strong>の充実設備</li>
+                            <li><strong>ホワイティ梅田から徒歩3分</strong>の抜群のアクセス</li>
+                            <li><strong>東通り商店街</strong>という立地の利便性</li>
+                            <li><strong>客室自動精算機</strong>によるプライバシー配慮</li>
+                        </ul>
+                    </div>
+                    <div class="diff-box strategy">
+                        <h4>🎯 差別化戦略</h4>
+                        <ul>
+                            <li>「クリスマス」「特別な時間」などの<strong>感情的価値</strong>の訴求</li>
+                            <li>浴室TV・ジェットバスなど<strong>設備の充実度</strong>を前面に</li>
+                            <li>梅田駅・東通り商店街など<strong>複数の地名</strong>でアプローチ</li>
+                            <li>カップル向けホテルとしての<strong>ポジショニング明確化</strong></li>
+                            <li>ビジネスホテルにはない<strong>特別感・非日常体験</strong>の強調</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="competitive-target">
+                <h3>競合に勝つための数値目標</h3>
+                <table class="target-table">
+                    <thead>
+                        <tr>
+                            <th>指標</th>
+                            <th>競合平均</th>
+                            <th>目標値</th>
+                            <th>達成期間</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>口コミ数</td>
+                            <td>150件</td>
+                            <td><strong>200件以上</strong></td>
+                            <td>6ヶ月</td>
+                        </tr>
+                        <tr>
+                            <td>評価スコア</td>
+                            <td>4.2点</td>
+                            <td><strong>4.5点以上</strong></td>
+                            <td>6ヶ月</td>
+                        </tr>
+                        <tr>
+                            <td>写真数</td>
+                            <td>50枚</td>
+                            <td><strong>100枚以上</strong></td>
+                            <td>3ヶ月</td>
+                        </tr>
+                        <tr>
+                            <td>投稿頻度</td>
+                            <td>週1回</td>
+                            <td><strong>週2〜3回</strong></td>
+                            <td>初月〜</td>
+                        </tr>
+                        <tr>
+                            <td>口コミ返信率</td>
+                            <td>70%</td>
+                            <td><strong>100%</strong></td>
+                            <td>初月〜</td>
+                        </tr>
+                        <tr>
+                            <td>外部掲載数</td>
+                            <td>15サイト</td>
+                            <td><strong>30サイト以上</strong></td>
+                            <td>3ヶ月</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 解決策概要 -->
+        <section class="solution-overview">
+            <h2>7つの戦略で攻略</h2>
+            <div class="solution-grid">
+                <div class="solution-card">
+                    <h3>01. 圧倒的な知名度構築</h3>
+                    <p>口コミ200件以上、評価4.5以上を目指した総合施策</p>
+                </div>
+                <div class="solution-card">
+                    <h3>02. プロフィール完全最適化</h3>
+                    <p>情報網羅性100%、写真50枚以上の充実化</p>
+                </div>
+                <div class="solution-card">
+                    <h3>03. サイテーション大量獲得</h3>
+                    <p>ポータルサイト・SNS等での引用を爆発的に増加</p>
+                </div>
+                <div class="solution-card">
+                    <h3>04. 自社サイトSEO強化</h3>
+                    <p>Webサイトとの連動でMEO効果を最大化</p>
+                </div>
+                <div class="solution-card">
+                    <h3>05. ユーザー行動最適化</h3>
+                    <p>クリック率・滞在時間などの改善</p>
+                </div>
+                <div class="solution-card">
+                    <h3>06. 競合分析・差別化</h3>
+                    <p>上位ホテルを徹底分析し数値で上回る</p>
+                </div>
+                <div class="solution-card">
+                    <h3>07. 広告併用ブースト</h3>
+                    <p>短期的な認知度向上で自然検索を後押し</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 役割分担 -->
+        <section class="roles">
+            <h2>役割分担</h2>
+            <div class="role-container">
+                <!-- 弊社側 -->
+                <div class="role-box">
+                    <div class="role-header our-side">
+                        弊社が実施する施策
+                    </div>
+                    <div class="role-content">
+                        <h4>【分析・戦略立案】</h4>
+                        <ul>
+                            <li>競合ホテルの徹底調査（口コミ数・評価・写真数等）</li>
+                            <li>キーワード分析とトレンド調査</li>
+                            <li>月次レポート作成と改善提案</li>
+                        </ul>
+
+                        <h4>【Googleビジネスプロフィール最適化】</h4>
+                        <ul>
+                            <li>プロフィール情報の最適化設定</li>
+                            <li>投稿コンテンツの作成（週2〜3回）</li>
+                            <li>Q&Aの作成・管理</li>
+                            <li>写真・動画の編集・加工</li>
+                            <li>パフォーマンス分析（インサイト解析）</li>
+                        </ul>
+
+                        <h4>【サイテーション・外部対策】</h4>
+                        <ul>
+                            <li>ポータルサイトへの登録代行（NAP統一）</li>
+                            <li>SNS運用サポート（投稿内容提案）</li>
+                            <li>プレスリリース作成・配信</li>
+                            <li>メディア露出の企画立案</li>
+                        </ul>
+
+                        <h4>【Webサイト対策】</h4>
+                        <ul>
+                            <li>SEO最適化（タイトル・メタタグ等）</li>
+                            <li>構造化データのマークアップ</li>
+                            <li>Googleマップ埋め込み設定</li>
+                            <li>コンテンツページの作成支援</li>
+                        </ul>
+
+                        <h4>【広告運用（オプション）】</h4>
+                        <ul>
+                            <li>Google広告（ローカルキャンペーン）の設計・運用</li>
+                            <li>リスティング広告の運用</li>
+                            <li>効果測定とPDCA</li>
+                        </ul>
+
+                        <h4>【口コミ対策サポート】</h4>
+                        <ul>
+                            <li>口コミ返信文の作成代行</li>
+                            <li>ネガティブレビュー対応のアドバイス</li>
+                            <li>口コミ促進施策の企画</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- お客様側 -->
+                <div class="role-box">
+                    <div class="role-header client-side">
+                        お客様にご協力いただくこと
+                    </div>
+                    <div class="role-content">
+                        <h4>【基本情報提供】</h4>
+                        <ul>
+                            <li>施設の詳細情報の提供</li>
+                            <li>料金体系・プラン情報の共有</li>
+                            <li>キャンペーン・特典情報の事前連絡</li>
+                        </ul>
+
+                        <h4>【写真・動画素材の提供】</h4>
+                        <ul>
+                            <li>客室・設備の写真撮影（各部屋タイプ）</li>
+                            <li>外観・共用部の写真提供</li>
+                            <li>動画素材の撮影協力（可能であれば）</li>
+                        </ul>
+
+                        <h4>【口コミ促進施策の実施】</h4>
+                        <ul>
+                            <li>チェックアウト時のQRコード配布</li>
+                            <li>客室内への口コミ案内POP設置</li>
+                            <li>口コミ投稿特典の実施（500円割引等）</li>
+                            <li>※POP・QRコード等は弊社で制作します</li>
+                        </ul>
+
+                        <h4>【サービス品質の維持・向上】</h4>
+                        <ul>
+                            <li>清掃レベルの維持</li>
+                            <li>設備メンテナンスの徹底</li>
+                            <li>接客対応の品質管理</li>
+                            <li>※高評価獲得のための基盤作り</li>
+                        </ul>
+
+                        <h4>【3ヶ月に1回の定例ミーティング】</h4>
+                        <ul>
+                            <li>進捗確認（30分〜1時間程度）</li>
+                            <li>改善提案のディスカッション</li>
+                            <li>次期の施策確認</li>
+                            <li>※オンライン会議で実施可能</li>
+                        </ul>
+
+                        <h4>【承認・決裁】</h4>
+                        <ul>
+                            <li>投稿内容の最終確認（週1回）</li>
+                            <li>口コミ返信内容の承認</li>
+                            <li>キャンペーン企画の決裁</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- スケジュール -->
+        <section class="timeline">
+            <h2>実施スケジュール</h2>
+            
+            <div class="timeline-note">
+                <p>※既に基本的なMEO対策は実施済みのため、「梅田 ホテル」上位表示に特化した強化施策を展開します</p>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-period">1〜2ヶ月目</div>
+                <div class="timeline-content">
+                    <h4>競合分析・戦略立案フェーズ</h4>
+                    <ul>
+                        <li>「梅田 ホテル」上位表示ホテルの徹底調査</li>
+                        <li>競合との差分分析（口コミ数・写真数・更新頻度等）</li>
+                        <li>差別化戦略の策定</li>
+                        <li>ターゲットキーワードの再設計</li>
+                        <li>追加写真・動画コンテンツの企画</li>
+                        <li>口コミ促進施策の強化</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-period">3〜4ヶ月目</div>
+                <div class="timeline-content">
+                    <h4>コンテンツ強化フェーズ</h4>
+                    <ul>
+                        <li>写真追加投稿（100枚以上を目指す）</li>
+                        <li>投稿頻度を週2〜3回に増加</li>
+                        <li>口コミ150件達成を目指す</li>
+                        <li>全口コミへの返信率100%維持</li>
+                        <li>外部ポータルサイトへの追加掲載</li>
+                        <li>SNS運用強化（Instagram/X）</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-period">5〜6ヶ月目</div>
+                <div class="timeline-content">
+                    <h4>認知度拡大フェーズ</h4>
+                    <ul>
+                        <li>口コミ200件、評価4.5以上達成</li>
+                        <li>プレスリリース配信（2回）</li>
+                        <li>インフルエンサー・メディア露出企画</li>
+                        <li>自社サイトSEO強化</li>
+                        <li>「梅田 ホテル」順位変動の継続モニタリング</li>
+                        <li>Google広告との連携（オプション）</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-period">7〜12ヶ月目</div>
+                <div class="timeline-content">
+                    <h4>上位表示達成・定着フェーズ</h4>
+                    <ul>
+                        <li>口コミ300件以上維持</li>
+                        <li>「梅田 ホテル」上位3〜5位達成目標</li>
+                        <li>関連キーワードでも上位表示獲得</li>
+                        <li>ブランド検索（店名直接検索）の増加</li>
+                        <li>継続的な最適化・改善</li>
+                        <li>季節・イベントに応じたコンテンツ展開</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 期待効果 -->
+        <section class="benefits">
+            <h2>期待される効果</h2>
+            <div class="benefit-grid">
+                <div class="benefit-item">
+                    <div class="benefit-number">01</div>
+                    <h4>検索露出の飛躍的増加</h4>
+                    <p>「梅田 ホテル」での月間表示回数が大幅アップ。潜在顧客へのリーチが拡大します。</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">02</div>
+                    <h4>予約・来店数の増加</h4>
+                    <p>上位表示により、Googleマップからの直接予約・電話問い合わせが増加します。</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">03</div>
+                    <h4>ブランド認知度の向上</h4>
+                    <p>「梅田といえばリトルチャペルクリスマス」という想起が生まれ、指名検索が増えます。</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">04</div>
+                    <h4>口コミ資産の蓄積</h4>
+                    <p>200件以上の高評価レビューは、永続的な集客資産となります。</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">05</div>
+                    <h4>競合優位性の確立</h4>
+                    <p>周辺ホテルとの差別化が明確になり、選ばれる理由が生まれます。</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">06</div>
+                    <h4>OTA依存からの脱却</h4>
+                    <p>Google経由の直接予約が増え、手数料削減につながります。</p>
+                </div>
+            </div>
+        </section>
+
+
+    </div>
+</body>
+</html>
